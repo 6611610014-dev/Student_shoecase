@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Responsive Web Design — Student Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #193C6C;
+      --navy-dark: #0f2545;
+      --navy-mid: #1e4a82;
+      --silver: #D1D8E2;
+      --silver-light: #eaf0f7;
+      --silver-mid: #b0bdd0;
+      --white: #ffffff;
+      --accent: #4a90d9;
+      --accent-warm: #e8a94e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--silver-light);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      position: relative;
+      padding: 80px 40px 90px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -40px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(74,144,217,0.08);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(209,216,226,0.12);
+      border: 1px solid rgba(209,216,226,0.25);
+      color: var(--silver);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 6vw, 4.2rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span {
+      color: var(--silver);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      color: var(--silver-mid);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--silver-mid);
+      margin-top: 2px;
+    }
+
+    /* ── DIVIDER WAVE ── */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 56px;
+      background: var(--navy);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-header {
+      text-align: center;
+      padding: 60px 20px 10px;
+    }
+    .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .section-header p {
+      color: #5a708a;
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+    .section-divider {
+      width: 56px;
+      height: 3px;
+      background: var(--navy);
+      margin: 14px auto 0;
+      border-radius: 999px;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 28px;
+      padding: 40px 40px 80px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(25,60,108,0.08);
+      border: 1px solid rgba(209,216,226,0.6);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(25,60,108,0.14);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* stagger delays */
+    .card:nth-child(1)  { animation-delay: 0.05s; }
+    .card:nth-child(2)  { animation-delay: 0.10s; }
+    .card:nth-child(3)  { animation-delay: 0.15s; }
+    .card:nth-child(4)  { animation-delay: 0.20s; }
+    .card:nth-child(5)  { animation-delay: 0.25s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.35s; }
+    .card:nth-child(8)  { animation-delay: 0.40s; }
+    .card:nth-child(9)  { animation-delay: 0.45s; }
+    .card:nth-child(10) { animation-delay: 0.50s; }
+    .card:nth-child(11) { animation-delay: 0.55s; }
+    .card:nth-child(12) { animation-delay: 0.60s; }
+    .card:nth-child(13) { animation-delay: 0.65s; }
+    .card:nth-child(14) { animation-delay: 0.70s; }
+    .card:nth-child(15) { animation-delay: 0.75s; }
+    .card:nth-child(16) { animation-delay: 0.80s; }
+    .card:nth-child(17) { animation-delay: 0.85s; }
+
+    .card-preview {
+      position: relative;
+      width: 100%;
+      padding-top: 62%;
+      background: var(--silver-light);
+      overflow: hidden;
+    }
+
+    .card-preview iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 200%;
+      height: 200%;
+      transform: scale(0.5);
+      transform-origin: top left;
+      border: none;
+      pointer-events: none;
+      border-radius: 0;
+    }
+
+    .card-preview .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-number {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .card-id {
+      font-size: 0.8rem;
+      color: #7a8fa8;
+      margin-bottom: 16px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 8px;
+      letter-spacing: 0.3px;
+      transition: background 0.2s ease;
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    .card-link:hover {
+      background: var(--navy-mid);
+    }
+
+    .card-link svg {
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      color: var(--silver-mid);
+      text-align: center;
+      padding: 36px 20px;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+    }
+    footer strong {
+      color: var(--silver);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hero { padding: 60px 20px 70px; }
+      .grid { padding: 24px 16px 60px; gap: 20px; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">Academic Showcase · 2025</div>
+    <h1>Responsive Web Design<br><span>Student Portfolio</span></h1>
+    <p class="hero-sub">Final project submissions from the Responsive Web Design course — explore each student's work by clicking their project card.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">17</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">17</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">RWD</div>
+        <div class="stat-label">Course</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wave"></div>
+
+  <!-- SECTION HEADER -->
+  <div class="section-header">
+    <h2>Student Projects</h2>
+    <p>Click any card to view the full responsive web design project</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <!-- GRID -->
+  <main class="grid">
+
+    <!-- 01 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610005/" loading="lazy" title="Student 6711610005"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 01</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610005</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610005/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610006/" loading="lazy" title="Student 6711610006"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 02</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610006</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610006/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610007/" loading="lazy" title="Student 6711610007"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 03</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610007</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610007/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610008/" loading="lazy" title="Student 6711610008"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 04</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610008</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610008/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610011/" loading="lazy" title="Student 6711610011"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 05</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610011</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610011/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610017/" loading="lazy" title="Student 6711610017"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 06</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610017</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610017/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610018/" loading="lazy" title="Student 6711610018"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 07</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610018</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610018/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610021/" loading="lazy" title="Student 6711610021"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 08</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610021</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610021/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610023/" loading="lazy" title="Student 6711610023"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 09</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610023</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610023/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610025/" loading="lazy" title="Student 6711610025"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 10</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610025</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610025/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610026/" loading="lazy" title="Student 6711610026"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 11</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610026</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610026/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610030/" loading="lazy" title="Student 6711610030"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 12</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610030</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610030/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610031/" loading="lazy" title="Student 6711610031"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 13</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610031</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610031/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 14 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610032/" loading="lazy" title="Student 6711610032"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 14</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610032</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610032/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 15 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610037/" loading="lazy" title="Student 6711610037"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 15</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610037</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610037/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 16 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610034/" loading="lazy" title="Student 6711610034"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 16</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610034</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610034/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+    <!-- 17 -->
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="https://cmdtrwd.github.io/final_project_6711610042/" loading="lazy" title="Student 6711610042"></iframe>
+        <div class="preview-overlay"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-number">Project 17</div>
+        <div class="card-title">Final Project</div>
+        <div class="card-id">Student ID: 6711610042</div>
+        <a class="card-link" href="https://cmdtrwd.github.io/final_project_6711610042/" target="_blank" rel="noopener">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Project
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Responsive Web Design — Student Showcase</strong><br>
+    Final Project Submissions · Academic Year 2025
+  </footer>
+
+</body>
+</html>
